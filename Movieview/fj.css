@@ -1,5 +1,5 @@
-
-*{ margin: 0; padding: 0; box-sizing: border-box; }
+/* ===== Reset & variables ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
   --bg: #0f0f10;
@@ -10,8 +10,8 @@
 }
 
 body {
-  background: black;
-  color:  #ffffff;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
@@ -23,12 +23,12 @@ body {
   display: flex;
   align-items: center;
   gap: 32px;
-  padding: 14px 4%;
+  padding: 14px var(--side);
   background: rgba(15, 15, 16, 0.95);
 }
 
 .logo {
-  color: red;
+  color: var(--red);
   font-size: 1.6rem;
   font-weight: 800;
   text-decoration: none;
@@ -37,13 +37,13 @@ body {
 .nav-links { display: flex; gap: 20px; }
 
 .nav-links a {
-  color: rgb(167, 167, 167);
+  color: var(--muted);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .nav-links a:hover,
-.nav-links a.active { color: white; }
+.nav-links a.active { color: var(--text); }
 
 /* ===== Search box & button ===== */
 .search {
@@ -55,18 +55,18 @@ body {
   width: 220px;
   padding: 9px 12px;
   background: #1f1f22;
-  color: white;
+  color: var(--text);
   border: 1px solid #3a3a3e;
   border-radius: 4px 0 0 4px;
   outline: none;
 }
 
-.search input:focus { border-color: white; }
+.search input:focus { border-color: var(--text); }
 
 .search button {
   padding: 9px 16px;
-  background: red;
-  color: white;
+  background: var(--red);
+  color: var(--text);
   border: none;
   border-radius: 0 4px 4px 0;
   cursor: pointer;
@@ -79,20 +79,41 @@ body {
   display: flex;
   align-items: flex-end;
   min-height: 440px;
-  margin: 16px 4% 0;
+  margin: 16px var(--side) 0;
   padding: 40px;
   border-radius: 12px;
-  /* background:
-    linear-gradient(to right, rgba(0,0,0,0.85) 20%, transparent 75%),
-    radial-gradient(circle at 75% 35%, #f59e0b 0, #b91c1c 18%, #312e81 45%, #0b1020 75%); */
+  position: relative;
+  overflow: hidden;
 }
 
-.hero-content { max-width: 480px; }
+/* poster image fills the main card */
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* fill without stretching */
+  object-position: 75% center;
+}
+
+/* dark shade so the text stays readable */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.85) 20%, transparent 75%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;                 /* text above the image */
+  max-width: 480px;
+}
 
 .tag {
   display: inline-block;
   padding: 4px 10px;
-  background: red;
+  background: var(--red);
   border-radius: 4px;
   font-size: 0.8rem;
   font-weight: 600;
@@ -104,7 +125,7 @@ body {
   line-height: 1.1;
 }
 
-.meta { color: rgb(167, 167, 167); margin-bottom: 10px; }
+.meta { color: var(--muted); margin-bottom: 10px; }
 .desc { line-height: 1.6; margin-bottom: 20px; }
 
 .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -126,7 +147,7 @@ body {
 .row { margin-top: 32px; }
 
 .row h2 {
-  padding: 0 4%;
+  padding: 0 var(--side);
   font-size: 1.3rem;
 }
 
@@ -135,9 +156,9 @@ body {
   gap: 14px;
   overflow-x: auto;                 /* enables sliding */
   scroll-snap-type: x mandatory;    /* cards snap into place */
-  scroll-padding: 0 4%;
+  scroll-padding: 0 var(--side);
   scroll-behavior: smooth;
-  padding: 16px 4%;
+  padding: 16px var(--side);
   scrollbar-width: thin;
   scrollbar-color: #444 transparent;
 }
@@ -152,9 +173,8 @@ body {
   border-radius: 8px;
   scroll-snap-align: start;
   cursor: pointer;
-  background:
-    linear-gradient(to top, rgba(0,0,0,0.85), transparent 60%),
-    linear-gradient(145deg, var(--c1), var(--c2));
+  position: relative;
+  overflow: hidden;
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
@@ -163,8 +183,26 @@ body {
   box-shadow: 0 8px 20px rgba(0,0,0,0.7);
 }
 
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 60%);
+}
+
+.card h3,
+.card p { position: relative; z-index: 1; }
+
 .card h3 { font-size: 1.05rem; }
-.card p  { font-size: 0.8rem; color: rgb(167, 167, 167); }
+.card p  { font-size: 0.8rem; color: var(--muted); }
 
 /* ===== Mobile ===== */
 @media (max-width: 768px) {

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Movieview</title>
-    <link rel="stylesheet" href="fj.css">
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MovieHub</title>
+  <meta name="claude:search" content="A movie streaming home page design built with HTML and CSS. It has a navbar, search box, a large featured movie card and sliding rows of movie cards with made-up titles.">
+  <link rel="stylesheet" href="fj.css">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
   <!-- Main card -->
   <main>
     <section class="hero">
-      <img class="hero" src="https://image.tmdb.org/t/p/w500/tXNt66khUBZcusc22INKCeGRr4l.jpg" alt="">
+      <img id="mainimg" src="" alt="Beyond the Stars poster">
       <div class="hero-content">
         <span class="tag">#1 Trending Today</span>
         <h1>Beyond the Stars</h1>
@@ -46,35 +46,43 @@
     <section class="row">
       <h2>Trending Now</h2>
       <div class="slider">
-        <article class="card" style="--c1:#1e3a8a; --c2:#06b6d4;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/night-orbit/400/560" alt="Night Orbit poster">
           <h3>Night Orbit</h3>
           <p>2026 · Sci-Fi</p>
         </article>
-        <article class="card" style="--c1:#064e3b; --c2:#84cc16;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/last-monsoon/400/560" alt="The Last Monsoon poster">
           <h3>The Last Monsoon</h3>
           <p>2025 · Drama</p>
         </article>
-        <article class="card" style="--c1:#7f1d1d; --c2:#f97316;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/red-signal/400/560" alt="Red Signal poster">
           <h3>Red Signal</h3>
           <p>2026 · Thriller</p>
         </article>
-        <article class="card" style="--c1:#4c1d95; --c2:#ec4899;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/paper-kingdom/400/560" alt="Paper Kingdom poster">
           <h3>Paper Kingdom</h3>
           <p>2024 · Fantasy</p>
         </article>
-        <article class="card" style="--c1:#78350f; --c2:#fbbf24;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/desert-run/400/560" alt="Desert Run poster">
           <h3>Desert Run</h3>
           <p>2025 · Action</p>
         </article>
-        <article class="card" style="--c1:#0f172a; --c2:#64748b;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/silent-harbour/400/560" alt="Silent Harbour poster">
           <h3>Silent Harbour</h3>
           <p>2024 · Mystery</p>
         </article>
-        <article class="card" style="--c1:#831843; --c2:#fb7185;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/laugh-station/400/560" alt="Laugh Station poster">
           <h3>Laugh Station</h3>
           <p>2026 · Comedy</p>
         </article>
-        <article class="card" style="--c1:#022c22; --c2:#10b981;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/code-zero/400/560" alt="Code Zero poster">
           <h3>Code Zero</h3>
           <p>2025 · Tech</p>
         </article>
@@ -84,42 +92,51 @@
     <section class="row">
       <h2>New Releases</h2>
       <div class="slider">
-        <article class="card" style="--c1:#022c22; --c2:#10b981;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/code-zero/400/560" alt="Code Zero poster">
           <h3>Code Zero</h3>
           <p>2025 · Tech</p>
         </article>
-        <article class="card" style="--c1:#831843; --c2:#fb7185;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/laugh-station/400/560" alt="Laugh Station poster">
           <h3>Laugh Station</h3>
           <p>2026 · Comedy</p>
         </article>
-        <article class="card" style="--c1:#0f172a; --c2:#64748b;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/silent-harbour/400/560" alt="Silent Harbour poster">
           <h3>Silent Harbour</h3>
           <p>2024 · Mystery</p>
         </article>
-        <article class="card" style="--c1:#78350f; --c2:#fbbf24;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/desert-run/400/560" alt="Desert Run poster">
           <h3>Desert Run</h3>
           <p>2025 · Action</p>
         </article>
-        <article class="card" style="--c1:#4c1d95; --c2:#ec4899;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/paper-kingdom/400/560" alt="Paper Kingdom poster">
           <h3>Paper Kingdom</h3>
           <p>2024 · Fantasy</p>
         </article>
-        <article class="card" style="--c1:#7f1d1d; --c2:#f97316;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/red-signal/400/560" alt="Red Signal poster">
           <h3>Red Signal</h3>
           <p>2026 · Thriller</p>
         </article>
-        <article class="card" style="--c1:#064e3b; --c2:#84cc16;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/last-monsoon/400/560" alt="The Last Monsoon poster">
           <h3>The Last Monsoon</h3>
           <p>2025 · Drama</p>
         </article>
-        <article class="card" style="--c1:#1e3a8a; --c2:#06b6d4;">
+        <article class="card">
+          <img src="https://picsum.photos/seed/night-orbit/400/560" alt="Night Orbit poster">
           <h3>Night Orbit</h3>
           <p>2026 · Sci-Fi</p>
         </article>
       </div>
     </section>
   </main>
-    
+
 </body>
-<script src="./fj.js"></script>
+
+<Script src="/fj.js"></Script>
 </html>
